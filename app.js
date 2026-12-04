@@ -204,13 +204,10 @@ async function loadStationData(stationId) {
   statusEl.className = 'mb-6 p-4 rounded-lg bg-sky-900/50 border border-sky-700 text-sky-200 text-sm block';
 
   try {
-    // Fetch hourly curve and exact high/low peaks in parallel
-    const [hourlyData, hiloData] = await Promise.all([
-      fetchNoaaPredictions(stationId, 'h'),
-      fetchNoaaPredictions(stationId, 'hilo')
-    ]);
+    // Fetch only 'hilo' (subordinate stations do not support 'h')
+    const hiloData = await fetchNoaaPredictions(stationId, 'hilo');
 
-    renderChart(hourlyData);
+    renderChart(hiloData);
     updateDashboardMetrics(hiloData);
     statusEl.classList.add('hidden');
   } catch (err) {
