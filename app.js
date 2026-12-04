@@ -47,7 +47,7 @@ async function fetchNoaaPredictions(stationId, interval) {
     format: 'json'
   });
 
-  const url = `https://noaa.gov{params}`;
+ const url = `https://noaa.gov{params}`;
   const response = await fetch(url);
   if (!response.ok) throw new Error(`HTTP error ${response.status}`);
   
