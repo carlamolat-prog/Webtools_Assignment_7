@@ -77,10 +77,10 @@ function renderChart(hourlyData) {
         borderColor: '#38bdf8',
         backgroundColor: 'rgba(56, 189, 248, 0.12)',
         borderWidth: 1.5,
-        pointRadius: 0,
+        pointRadius: 2,
         pointHoverRadius: 4,
         fill: true,
-        tension: 0.3
+        tension: 0.4
       }]
     },
     options: {
